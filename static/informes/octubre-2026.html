@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informe Mensual Energético — OCTUBRE 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains&#43;Mono:wght@400;600&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+    <style>
+        :root {
+            --bg: #080c14;
+            --surface: #0d1420;
+            --surface2: #111927;
+            --border: rgba(255, 255, 255, 0.07);
+            --accent: #00d4ff;
+            --accent2: #7c3aed;
+            --accent3: #10b981;
+            --accent4: #f59e0b;
+            --accent5: #ef4444;
+            --text: #e2e8f0;
+            --text-dim: #64748b;
+            --text-muted: #94a3b8;
+            --card-glow: 0 0 30px rgba(0, 212, 255, 0.06);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+         
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+         
+        header {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #060b18 0%, #0d1a2e 50%, #060b18 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 48px 60px 40px;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.10) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 18px;
+        }
+
+        .header-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(1.3);
+            }
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #94c7ff 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .header-meta {
+            margin-top: 24px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .meta-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .meta-pill span {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+         
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 48px 80px;
+        }
+
+         
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), transparent);
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .section-head {
+            margin-bottom: 28px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+         
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, 0.2);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--kpi-color, var(--accent));
+            opacity: 0.7;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, var(--kpi-color, var(--accent)) 0%, transparent 70%);
+            opacity: 0.05;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--kpi-color, var(--accent));
+            line-height: 1;
+        }
+
+        .kpi-unit {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .kpi-trend {
+            margin-top: 12px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-dim);
+        }
+
+        .kpi-trend.up {
+            color: var(--accent3);
+        }
+
+        .kpi-trend.down {
+            color: var(--accent5);
+        }
+
+        .kpi-trend.neutral {
+            color: var(--text-dim);
+        }
+
+         
+        .chart-grid {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .chart-grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .chart-grid-3 {
+            grid-template-columns: 2fr 1fr;
+        }
+
+        .chart-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--card-glow);
+            transition: border-color 0.2s;
+        }
+
+        .chart-card:hover {
+            border-color: rgba(0, 212, 255, 0.15);
+        }
+
+        .chart-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .chart-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .chart-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .chart-subtitle {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        .chart-badge {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            white-space: nowrap;
+        }
+
+        .chart-wrapper {
+            position: relative;
+        }
+
+         
+        .mix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .mix-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mix-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--src-color);
+        }
+
+        .mix-src {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .mix-total {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text);
+        }
+
+        .mix-unit {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .mix-pct {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--src-color);
+        }
+
+        .mix-bar-bg {
+            margin-top: 10px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+        }
+
+        .mix-bar {
+            height: 4px;
+            border-radius: 2px;
+            background: var(--src-color);
+            transition: width 1s ease;
+        }
+
+         
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        thead tr {
+            background: rgba(0, 212, 255, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            padding: 12px 14px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-dim);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            text-align: left;
+        }
+
+        td {
+            padding: 10px 14px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        td:first-child {
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .td-positive {
+            color: var(--accent3) !important;
+        }
+
+        .td-negative {
+            color: var(--accent5) !important;
+        }
+
+         
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .insight-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .insight-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .insight-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .insight-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .insight-tag {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent3);
+        }
+
+        .tag-yellow {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent4);
+        }
+
+        .tag-red {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent5);
+        }
+
+        .tag-blue {
+            background: rgba(0, 212, 255, 0.10);
+            color: var(--accent);
+        }
+
+         
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 12px;
+        }
+
+        .footer-logo {
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 32px 24px;
+            }
+
+            main {
+                padding: 24px 20px 60px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .chart-grid-2,
+            .chart-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <header>
+        <div class="header-inner">
+            <div class="header-badge">⚡ Power Trader · EnergyVision</div>
+            <h1>Informe Energético<br>
+                OCTUBRE                2026            </h1>
+            <p class="header-subtitle">Análisis de mercado eléctrico peninsular español · Datos mensuales automáticos
+            </p>
+            <div class="header-meta">
+                <div class="meta-pill">📅 Período: <span>01 OCT – 31 OCT 2026</span></div>
+                <div class="meta-pill">📊 Registros: <span>
+                        31 días
+                    </span></div>
+                <div class="meta-pill">🔌 Fuente: <span>OMIE / REE</span></div>
+                <div class="meta-pill">📈 Actualizado: <span>
+                        01 nov 2026                    </span></div>
+            </div>
+        </div>
+    </header>
+
+    
+    <main>
+
+        
+        <div class="section-title">Indicadores Clave del Período</div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Precios de Mercado</div>
+            <h2>Evolución OMIE Spot &amp; PVPC</h2>
+            <p>Variación diaria del precio en el mercado mayorista (OMIE) y precio regulado (PVPC) durante el mes</p>
+        </div>
+        <div class="chart-grid" style="margin-bottom:32px;">
+            <div class="chart-card full">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Precios Diarios — OMIE Spot vs PVPC</div>
+                        <div class="chart-subtitle">€/MWh · Valores diarios</div>
+                    </div>
+                    <div class="chart-badge">€/MWh</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartPrecios" height="90"></canvas></div>
+            </div>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Demanda &amp; Balances</div>
+            <h2>Demanda y Saldos de Red</h2>
+            <p>Evolución de la demanda peninsular y balances de interconexiones e intercambios internacionales</p>
+        </div>
+        <div class="chart-grid chart-grid-2" style="margin-bottom:32px;">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Demanda Diaria</div>
+                        <div class="chart-subtitle">MWh totales por día</div>
+                    </div>
+                    <div class="chart-badge">MWh</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartDemanda" height="150"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Saldo Interconexiones</div>
+                        <div class="chart-subtitle">Intercambios netos internacionales</div>
+                    </div>
+                    <div class="chart-badge">MWh</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartSaldo" height="150"></canvas></div>
+            </div>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Mix de Generación</div>
+            <h2>Estructura de la Generación Eléctrica</h2>
+            <p>Contribución acumulada de cada tecnología durante el período analizado</p>
+        </div>
+        <div class="chart-grid chart-grid-3" style="margin-bottom:32px;">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Generación por Tecnología — Evolución</div>
+                        <div class="chart-subtitle">Principales fuentes diarias en MWh</div>
+                    </div>
+                    <div class="chart-badge">Apilado</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartGenStack" height="140"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Distribución Total</div>
+                        <div class="chart-subtitle">% sobre generación total acumulada</div>
+                    </div>
+                    <div class="chart-badge">Donut</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartDonut" height="200"></canvas></div>
+            </div>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Energías Renovables</div>
+            <h2>Solar y Eólica — Evolución Diaria</h2>
+            <p>Comparación de la generación fotovoltaica, solar térmica y eólica a lo largo del período</p>
+        </div>
+        <div class="chart-grid" style="margin-bottom:32px;">
+            <div class="chart-card full">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Eólica · Solar FV · Solar Térmica · Hidráulica</div>
+                        <div class="chart-subtitle">MWh diarios por fuente renovable</div>
+                    </div>
+                    <div class="chart-badge">Renovables</div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartRenovables" height="90"></canvas></div>
+            </div>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Resumen por Fuente</div>
+            <h2>Generación Total Acumulada</h2>
+            <p>Total acumulado por tecnología en el mes de
+                OCTUBRE                2026            </p>
+        </div>
+        <div class="mix-grid" id="mix-grid"></div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Almacenamiento &amp; Flexibilidad</div>
+            <h2>Baterías &amp; Bombeo Hidráulico</h2>
+            <p>Gestión del almacenamiento energético durante el período</p>
+        </div>
+        <div class="chart-grid chart-grid-2" style="margin-bottom:32px;">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Consumo Bombeo Hidráulico</div>
+                        <div class="chart-subtitle">MWh de consumo diario para bombeo</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartBombeo" height="160"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div>
+                        <div class="chart-title">Carga y Entrega de Baterías</div>
+                        <div class="chart-subtitle">MWh diarios de carga vs entrega</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper"><canvas id="chartBaterias" height="160"></canvas></div>
+            </div>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Tabla de Datos</div>
+            <h2>Resumen Estadístico por Variable</h2>
+            <p>Valores mínimos, máximos, medias y totales acumulados del período</p>
+        </div>
+        <div class="table-wrap">
+            <table id="summary-table"></table>
+        </div>
+
+        
+        <div class="section-head">
+            <div class="section-title">Análisis &amp; Conclusiones</div>
+            <h2>Insights del Período</h2>
+            <p>Principales observaciones del comportamiento del mercado en
+                OCTUBRE                2026            </p>
+        </div>
+        <div class="insights-grid" id="insights-grid"></div>
+
+    </main>
+
+    
+    <footer>
+        <div class="footer-logo">⚡ PowerTrader EnergyVision</div>
+        <div>Informe Mensual ·
+            OCTUBRE            2026 · Datos: OMIE / REE · Generado automáticamente
+        </div>
+    </footer>
+
+    
+    <script>
+        
+        const data = {"omie": [152.0090625, 177.71885416666666, 166.60145833333334, 171.84770833333334, 196.87968749999996, 201.99114583333335, 182.33375, 106.8959375, 107.36843750000001, 129.9959375, 141.49104166666666, 151.76239583333333, 166.63020833333334, 186.4440625, 193.10583333333332, 191.6428125, 107.15416666666665, 76.28479166666666, 215.11416666666665, 195.52145833333336, 146.96614583333334, 155.62760416666666, 110.090625, 137.1925, 106.94375000000001, 196.98114583333333, 207.068125, 196.89010416666667, 230.1888541666667, 244.93718750000002, 208.60437499999998], "demanda": [739542.21, 732132.78, 639340.87, 595207.12, 700609.56, 717219.55, 705398.44, 686567, 662424.96, 594357.56, 555521.98, 573134.38, 684404.59, 702482.25, 700316.54, 703248.8, 629972.54, 590567.28, 690394.11, 692099.08, 691511.49, 697142.13, 694077.08, 615649.87, 594945.08, 668706.24, 691778.57, 688627.3, 685327.43, 685114.8, 605931.28], "saldo": [-65959.547, -80601.71299999999, -48005.799, -30459.342000000004, -6811.765000000001, -41093.23099999999, -59533.468, -66495.877, -48127.012, -63817.782, -51659.815, -76937.81799999998, -44937.853, -47603.335, -56766.52900000001, -62407.636, -80636.40600000002, -72407.04699999999, -57292.490000000005, -62973.223000000005, -85879.217, -55038.314999999995, -51613.44, -37209.00200000001, -42511.189, -38933.919, -44004.42200000001, -77324.963, -62904.206999999995, -61673.492999999995, -58616.394], "baleares": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "bombeo": [-14022.085000000001, -16058.0266, -14437.343799999999, -14217.5902, -15297.581200000002, -16733.563, -13168.0824, -6825.7486, -5851.1134, -8831.0816, -9145.206400000001, -9811.1904, -11020.2686, -12804.9812, -12309.5038, -14348.0458, -5325.7512, -4646.279, -15015.094599999999, -13022.3984, -9737.684, -9450.086800000001, -7119.6158, -7955.314399999999, -5308.7738, -11797.0446, -13345.6092, -14148.983199999999, -15898.4298, -16654.924, -10700.6108], "cargaBat": [-127, -145, -131, -129, -139, -152, -119, -62, -53, -80, -83, -89, -100, -116, -111, -130, -48, -42, -136, -118, -88, -85, -64, -72, -48, -107, -121, -128, -144, -151, -97], "entregaBat": [25, 29, 26, 25, 27, 30, 23, 12, 10, 16, 16, 17, 20, 23, 22, 26, 9, 8, 27, 23, 17, 17, 12, 14, 9, 21, 24, 25, 28, 30, 19], "hibrid": [1593, 1824, 1640, 1615, 1738, 1901, 1496, 1000, 1000, 1003, 1039, 1114, 1252, 1455, 1398, 1630, 1000, 1000, 1706, 1479, 1106, 1073, 1000, 1000, 1000, 1340, 1516, 1607, 1806, 1892, 1215], "pvpc": [206.12833333333333, 220.64916666666667, 169.33291666666665, 173.98458333333335, 222.98125000000002, 218.21666666666667, 209.88083333333336, 183.3516666666667, 187.8175, 155.27, 162.56166666666667, 166.68708333333333, 208.21291666666664, 221.35833333333335, 220.86875, 215.34875, 144.32291666666666, 139.68458333333334, 227.36125, 220.755, 204.73749999999998, 207.745, 194.54291666666666, 155.36541666666668, 176.8529166666667, 229.91291666666666, 232.46624999999997, 222.17875, 239.87583333333336, 240.47416666666666, 194.62375], "nuclear": [167429.35, 167415.37, 167460.22, 167602.06, 167591.77, 167337.36, 142172.77, 142967.59, 151293.23, 158288.17, 164426.06, 167953.15, 167912.05, 167851.63, 167889.21, 167856.57, 167969.27, 168588.74, 168898.19, 168978.9, 169006.21, 160372.64, 156061.9, 145628.9, 151714.18, 145344.24, 145214.53, 145528.64, 145550.85, 145583.83, 145609.51], "hidUGH": [55132.28875, 63137.24095, 56765.01084999999, 55900.97965, 60147.30790000001, 65793.32724999999, 51774.5058, 26837.602450000002, 23005.51405, 34722.2072, 35957.2888, 38575.8168, 43329.692449999995, 50346.857899999995, 48398.73085, 56413.90735, 20939.8854, 18268.32425, 59036.62194999999, 51201.7028, 38286.803, 37156.0231, 27993.03485, 31278.849799999996, 20873.13335, 46383.83445, 52472.5089, 55631.2294, 62509.735349999995, 65484.132999999994, 42072.8561], "hidNoUGH": [8604.46125, 9853.789050000001, 8859.27915, 8724.43035, 9387.152100000001, 10268.32275, 8080.4142, 4188.527550000001, 3590.4559500000005, 5419.0728, 5611.8312000000005, 6020.5032, 6762.43755, 7857.6021, 7553.559150000001, 8804.48265, 3268.0746, 2851.12575, 9213.80805, 7991.0172, 5975.397, 5798.916900000001, 4368.85515, 4881.6702, 3257.6566500000004, 7239.095550000001, 8189.351100000001, 8682.330600000001, 9755.85465, 10220.067000000001, 6566.2839], "turbBom": [6373.675, 7299.103, 6562.429, 6462.541000000001, 6953.446000000001, 7606.165, 5985.492, 3102.6130000000003, 2659.597, 4014.128, 4156.912, 4459.6320000000005, 5009.213, 5820.446, 5595.229, 6521.839, 2420.796, 2111.945, 6825.043, 5919.272000000001, 4426.22, 4295.494000000001, 3236.1890000000003, 3616.0519999999997, 2413.079, 5362.293000000001, 6066.186000000001, 6431.356, 7226.559, 7570.42, 4863.914], "ccomb": [185467.26, 179842.09, 138095.82, 129915.2, 171459.07, 231777.87, 184832.29, 111669.19, 100088.02, 107271.05, 127655.95, 151481.87, 172546.14, 174416.01, 194703.53, 195891.68, 79054.69, 74330.81, 180841.55, 171367.28, 140216.16, 170052.98, 110041.21, 114990.87, 93229.11, 149771.11, 168195.16, 185110.79, 228903.85, 249216.01, 172925.36], "eolica": [149293.31, 166596.81, 139691.41, 89384.74, 68724.64, 96910.83, 144580.15, 262199.98, 192979.48, 86681.79, 47126.49, 50043.59, 59933.15, 74208.04, 65253.38, 74423.89, 283874.02, 305082.31, 142054.55, 141448.44, 178369.89, 127791.11, 237350.45, 133222.46, 198848.74, 94029.68, 122146.5, 108499.52, 40118.25, 34365.4, 65874.06], "cogen": [37358.55, 39508.67, 37139.28, 35902.68, 39964.86, 40840.56, 41953.06, 32555.21, 32346.1, 33589.39, 33560.86, 34479.58, 37825.98, 39018.92, 38710.48, 39346.34, 25534.59, 20405.09, 39172.2, 38827.69, 34215.09, 35376.94, 24724.43, 27394.46, 23552.95, 33149.37, 35979.07, 36805.56, 40929.3, 43093.98, 35519.87], "residuos": [4413.04, 4712.74, 4876.33, 4585.04, 4322.53, 4289.47, 4493.77, 4061.4300000000003, 4558.3, 4401.26, 4160.32, 3858.77, 3840.71, 3901.86, 3166.6, 4204.11, 4191.74, 4356.93, 4237.26, 3675.15, 3879.15, 3821.45, 4293.89, 4645.93, 4719.75, 4401.26, 4473.139999999999, 4454.48, 4540.07, 4318.95, 4325.99], "otrasRen": [0.37, 0.93, 1.17, 0.72, 0.41, 0.28, 0.47, 1.44, 0.94, 0.59, 1.01, 0.75, 0.3, 0.12, 0.78, 1.16, 1.49, 1.08, 0.16, 0.55, 1.42, 1.39, 1.07, 1.13, 0.91, 1.04, 0.95, 1.19, 0.89, 0.16, 0.26], "solarFV": [165827.69, 135021.56, 114815.52, 123368.6, 149179.31, 101291.3, 157513.56, 151003.86, 172765.91, 186917.9, 159646.03, 168298.79, 194864.69, 181938.2, 181275.64, 177185.32, 111912.59, 79067.68, 92111.21, 138284.49, 169661.87, 171603.15, 160429, 163647.97, 138560.29, 189847.73, 160445.54, 178641.27, 167272.13, 153946.91, 163121.28], "solarTerm": [6853.72, 7004.46, 1793.19, 1310.99, 1257.89, 1300.33, 4239.58, 13728.76, 16645.2, 14254.09, 7725.18, 10975.19, 15193.65, 14177.84, 11927.42, 11321.72, 5210.23, 2669.04, 5591.41, 1859.45, 12553.24, 14285.7, 8873.84, 10232.22, 12531.62, 12681.14, 5560.34, 9962.81, 9985.01, 1437.28, 9288.93]};
+        const labels = Array.from({ length: data.omie.length }, (_, i) => String(i + 1).padStart(2, '0'));
+
+        
+        const sum = arr => arr.reduce((a, b) => a + b, 0);
+        const avg = arr => sum(arr) / arr.length;
+        const min = arr => Math.min(...arr);
+        const max = arr => Math.max(...arr);
+        const fmt = (n, d = 0) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const fmtK = n => Math.abs(n) >= 1000 ? (n / 1000).toFixed(1) + 'K' : n.toFixed(0);
+
+        
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const makeGrad = (ctx, c1, c2) => {
+            const g = ctx.createLinearGradient(0, 0, 0, 300);
+            g.addColorStop(0, c1); g.addColorStop(1, c2); return g;
+        };
+
+        const baseOptions = (yLabel = '') => ({
+            responsive: true,
+            maintainAspectRatio: true,
+            interaction: { intersect: false, mode: 'index' },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(13,20,32,0.95)',
+                    borderColor: 'rgba(0,212,255,0.3)', borderWidth: 1,
+                    titleColor: '#94a3b8', bodyColor: '#e2e8f0',
+                    padding: 12, callbacks: {
+                        label: ctx => ` ${ctx.dataset.label}: ${fmt(ctx.raw, ctx.raw < 10 ? 2 : 0)}`
+                    }
+                }
+            },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 11 } } },
+                y: {
+                    grid: { color: 'rgba(255,255,255,0.04)' },
+                    ticks: { font: { size: 11 }, callback: v => fmtK(v) },
+                    title: { display: !!yLabel, text: yLabel, color: '#475569', font: { size: 10 } }
+                }
+            }
+        });
+
+        
+        const minOmieDay = data.omie.indexOf(min(data.omie)) + 1;
+        const kpis = [
+            { label: 'Precio Medio OMIE', value: fmt(avg(data.omie), 2), unit: '€/MWh', trend: `Mín: ${fmt(min(data.omie), 2)} · Máx: ${fmt(max(data.omie), 2)}`, dir: 'neutral', color: '#00d4ff' },
+            { label: 'Precio Medio PVPC', value: fmt(avg(data.pvpc), 2), unit: '€/MWh', trend: `Mín: ${fmt(min(data.pvpc), 2)} · Máx: ${fmt(max(data.pvpc), 2)}`, dir: 'neutral', color: '#7c3aed' },
+            { label: 'Demanda Media Diaria', value: fmt(avg(data.demanda) / 1000, 1), unit: 'GWh/día', trend: `Total: ${fmt(sum(data.demanda) / 1000, 0)} GWh`, dir: 'neutral', color: '#f59e0b' },
+            { label: 'Generación Eólica Total', value: fmt(sum(data.eolica) / 1000, 0), unit: 'GWh acum.', trend: `Media: ${fmt(avg(data.eolica) / 1000, 1)} GWh/día`, dir: 'up', color: '#10b981' },
+            { label: 'Generación Solar FV Total', value: fmt(sum(data.solarFV) / 1000, 0), unit: 'GWh acum.', trend: `Media: ${fmt(avg(data.solarFV) / 1000, 1)} GWh/día`, dir: 'up', color: '#f59e0b' },
+            { label: 'Nuclear Total', value: fmt(sum(data.nuclear) / 1000, 0), unit: 'GWh acum.', trend: `Media: ${fmt(avg(data.nuclear) / 1000, 1)} GWh/día`, dir: 'neutral', color: '#6366f1' },
+            { label: 'Ciclo Combinado Total', value: fmt(sum(data.ccomb) / 1000, 0), unit: 'GWh acum.', trend: `Media: ${fmt(avg(data.ccomb) / 1000, 1)} GWh/día`, dir: 'down', color: '#ef4444' },
+            { label: 'Día Precio OMIE Mínimo', value: `Día ${String(minOmieDay).padStart(2, '0')}`, unit: `${fmt(min(data.omie), 2)} €/MWh`, trend: 'Mínimo histórico del período', dir: 'up', color: '#00d4ff' },
+        ];
+
+        const kpiGrid = document.getElementById('kpi-grid');
+        kpis.forEach(k => {
+            kpiGrid.innerHTML += `
+  <div class="kpi-card" style="--kpi-color:${k.color}">
+    <div class="kpi-label">${k.label}</div>
+    <div class="kpi-value">${k.value}</div>
+    <div class="kpi-unit">${k.unit}</div>
+    <div class="kpi-trend ${k.dir}">${k.dir === 'up' ? '▲' : k.dir === 'down' ? '▼' : '•'} ${k.trend}</div>
+  </div>`;
+        });
+
+        // ────────────────────────────────── CHART: Precios
+        (function () {
+            const ctx = document.getElementById('chartPrecios').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: 'PVPC', data: data.pvpc,
+                            borderColor: '#7c3aed', backgroundColor: 'rgba(124,58,237,0.05)',
+                            borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3,
+                            pointHoverRadius: 6, yAxisID: 'y'
+                        },
+                        {
+                            label: 'OMIE Spot', data: data.omie,
+                            borderColor: '#00d4ff', backgroundColor: 'rgba(0,212,255,0.06)',
+                            borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3,
+                            pointHoverRadius: 6, yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    ...baseOptions(),
+                    plugins: {
+                        ...baseOptions().plugins,
+                        legend: {
+                            display: true,
+                            labels: { color: '#94a3b8', font: { size: 12 }, boxWidth: 12, padding: 20 }
+                        },
+                        tooltip: {
+                            ...baseOptions().plugins.tooltip,
+                            callbacks: {
+                                label: ctx => ` ${ctx.dataset.label}: ${fmt(ctx.raw, 2)} €/MWh`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 11 } } },
+                        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v + '€' } }
+                    }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartDemanda').getContext('2d');
+            const grad = makeGrad(ctx, 'rgba(245,158,11,0.25)', 'rgba(245,158,11,0.01)');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Demanda', data: data.demanda.map(v => v / 1000),
+                        borderColor: '#f59e0b', backgroundColor: grad,
+                        borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 0
+                    }]
+                },
+                options: baseOptions('GWh')
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartSaldo').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Saldo Interconexi.', data: data.saldo.map(v => v / 1000),
+                        backgroundColor: data.saldo.map(v => v >= 0 ? 'rgba(16,185,129,0.6)' : 'rgba(239,68,68,0.55)'),
+                        borderColor: data.saldo.map(v => v >= 0 ? '#10b981' : '#ef4444'),
+                        borderWidth: 1, borderRadius: 3
+                    }]
+                },
+                options: {
+                    ...baseOptions('GWh'),
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.04)' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v + 'GWh' } }
+                    }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartGenStack').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Eólica', data: data.eolica.map(v => v / 1000), backgroundColor: 'rgba(16,185,129,0.75)', stack: 'gen' },
+                        { label: 'Solar FV', data: data.solarFV.map(v => v / 1000), backgroundColor: 'rgba(245,158,11,0.75)', stack: 'gen' },
+                        { label: 'Nuclear', data: data.nuclear.map(v => v / 1000), backgroundColor: 'rgba(99,102,241,0.75)', stack: 'gen' },
+                        { label: 'Hid. UGH', data: data.hidUGH.map(v => v / 1000), backgroundColor: 'rgba(0,212,255,0.65)', stack: 'gen' },
+                        { label: 'C. Combinado', data: data.ccomb.map(v => v / 1000), backgroundColor: 'rgba(239,68,68,0.65)', stack: 'gen' },
+                        { label: 'Cogeneración', data: data.cogen.map(v => v / 1000), backgroundColor: 'rgba(251,191,36,0.60)', stack: 'gen' },
+                        { label: 'Otras', data: data.otrasRen.map(v => v / 1000), backgroundColor: 'rgba(148,163,184,0.50)', stack: 'gen' },
+                    ]
+                },
+                options: {
+                    ...baseOptions('GWh'),
+                    plugins: {
+                        ...baseOptions().plugins,
+                        legend: {
+                            display: true, position: 'bottom',
+                            labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10, padding: 10 }
+                        }
+                    }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const totals = {
+                'Eólica': sum(data.eolica),
+                'Solar FV': sum(data.solarFV),
+                'Nuclear': sum(data.nuclear),
+                'Hid. UGH': sum(data.hidUGH),
+                'C. Combinado': sum(data.ccomb),
+                'Hid. No UGH': sum(data.hidNoUGH),
+                'Cogeneración': sum(data.cogen),
+                'Turbinación': sum(data.turbBom),
+                'Solar Térm.': sum(data.solarTerm),
+                'Otras Renov.': sum(data.otrasRen),
+                'Residuos': sum(data.residuos),
+                'Hibridación': sum(data.hibrid),
+            };
+            const cols = ['#10b981', '#f59e0b', '#6366f1', '#00d4ff', '#ef4444', '#0ea5e9', '#fbbf24', '#22d3ee', '#fb923c', '#a3e635', '#e879f9', '#facc15'];
+            const ctx = document.getElementById('chartDonut').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(totals),
+                    datasets: [{ data: Object.values(totals), backgroundColor: cols, borderColor: '#0d1420', borderWidth: 2 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: true, cutout: '60%',
+                    plugins: {
+                        legend: {
+                            display: true, position: 'bottom',
+                            labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10, padding: 8 }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(13,20,32,0.95)',
+                            borderColor: 'rgba(0,212,255,0.3)', borderWidth: 1,
+                            callbacks: {
+                                label: ctx => {
+                                    const tot = Object.values(totals).reduce((a, b) => a + b, 0);
+                                    return ` ${ctx.label}: ${(ctx.raw / tot * 100).toFixed(1)}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartRenovables').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Eólica', data: data.eolica.map(v => v / 1000), borderColor: '#10b981', backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.4, pointRadius: 2 },
+                        { label: 'Solar FV', data: data.solarFV.map(v => v / 1000), borderColor: '#f59e0b', backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.4, pointRadius: 2 },
+                        { label: 'Solar Térmica', data: data.solarTerm.map(v => v / 1000), borderColor: '#fb923c', backgroundColor: 'transparent', borderWidth: 1.5, tension: 0.4, pointRadius: 2 },
+                        { label: 'Hid. UGH', data: data.hidUGH.map(v => v / 1000), borderColor: '#00d4ff', backgroundColor: 'transparent', borderWidth: 2, tension: 0.4, pointRadius: 2, borderDash: [4, 3] },
+                    ]
+                },
+                options: {
+                    ...baseOptions('GWh'),
+                    plugins: {
+                        ...baseOptions().plugins,
+                        legend: { display: true, labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 12, padding: 16 } }
+                    }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartBombeo').getContext('2d');
+            const grad = makeGrad(ctx, 'rgba(99,102,241,0.3)', 'rgba(99,102,241,0.02)');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Consumo Bombeo', data: data.bombeo.map(v => Math.abs(v) / 1000), borderColor: '#6366f1', backgroundColor: grad, borderWidth: 2, fill: true, tension: 0.4 },
+                        { label: 'Turbinación Bombeo', data: data.turbBom.map(v => v / 1000), borderColor: '#22d3ee', backgroundColor: 'transparent', borderWidth: 2, tension: 0.4 }
+                    ]
+                },
+                options: {
+                    ...baseOptions('GWh'),
+                    plugins: { ...baseOptions().plugins, legend: { display: true, labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10 } } }
+                }
+            });
+        })();
+
+        
+        (function () {
+            const ctx = document.getElementById('chartBaterias').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Carga Baterías', data: data.cargaBat.map(v => Math.abs(v)), backgroundColor: 'rgba(239,68,68,0.6)', borderColor: '#ef4444', borderWidth: 1, borderRadius: 3 },
+                        { label: 'Entrega Baterías', data: data.entregaBat, backgroundColor: 'rgba(16,185,129,0.6)', borderColor: '#10b981', borderWidth: 1, borderRadius: 3 },
+                    ]
+                },
+                options: {
+                    ...baseOptions('MWh'),
+                    plugins: { ...baseOptions().plugins, legend: { display: true, labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10 } } }
+                }
+            });
+        })();
+
+        
+        const mixSources = [
+            { name: 'Eólica', total: sum(data.eolica), color: '#10b981' },
+            { name: 'Solar FV', total: sum(data.solarFV), color: '#f59e0b' },
+            { name: 'Nuclear', total: sum(data.nuclear), color: '#6366f1' },
+            { name: 'Hid. UGH', total: sum(data.hidUGH), color: '#00d4ff' },
+            { name: 'C. Combinado', total: sum(data.ccomb), color: '#ef4444' },
+            { name: 'Hid. No UGH', total: sum(data.hidNoUGH), color: '#0ea5e9' },
+            { name: 'Cogeneración', total: sum(data.cogen), color: '#fbbf24' },
+            { name: 'Turbinación B.', total: sum(data.turbBom), color: '#22d3ee' },
+            { name: 'Solar Térmica', total: sum(data.solarTerm), color: '#fb923c' },
+            { name: 'Otras Renov.', total: sum(data.otrasRen), color: '#a3e635' },
+            { name: 'Residuos', total: sum(data.residuos), color: '#e879f9' },
+            { name: 'Hibridación', total: sum(data.hibrid), color: '#facc15' },
+        ];
+        const totalGen = mixSources.reduce((a, b) => a + b.total, 0);
+        const mixGrid = document.getElementById('mix-grid');
+        mixSources.sort((a, b) => b.total - a.total).forEach(s => {
+            const pct = (s.total / totalGen * 100).toFixed(1);
+            const bar = Math.round(s.total / totalGen * 100);
+            mixGrid.innerHTML += `
+  <div class="mix-card" style="--src-color:${s.color}">
+    <div class="mix-src">${s.name}</div>
+    <div class="mix-total">${fmt(s.total / 1000, 0)}<span class="mix-unit"> GWh</span></div>
+    <div class="mix-pct">${pct}% del total</div>
+    <div class="mix-bar-bg"><div class="mix-bar" style="width:${bar}%"></div></div>
+  </div>`;
+        });
+
+        
+        const tableData = [
+            { name: 'OMIE Spot (€/MWh)', arr: data.omie, fmt: 2, unit: '€/MWh', isPrice: true },
+            { name: 'PVPC (€/MWh)', arr: data.pvpc, fmt: 2, unit: '€/MWh', isPrice: true },
+            { name: 'Demanda (GWh)', arr: data.demanda.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Saldo Interconnec. (GWh)', arr: data.saldo.map(v => v / 1000), fmt: 1, unit: 'GWh' },
+            { name: 'Eólica (GWh)', arr: data.eolica.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Solar FV (GWh)', arr: data.solarFV.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Solar Térmica (GWh)', arr: data.solarTerm.map(v => v / 1000), fmt: 1, unit: 'GWh' },
+            { name: 'Nuclear (GWh)', arr: data.nuclear.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Hid. UGH (GWh)', arr: data.hidUGH.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'C. Combinado (GWh)', arr: data.ccomb.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Cogeneración (GWh)', arr: data.cogen.map(v => v / 1000), fmt: 0, unit: 'GWh' },
+            { name: 'Bombeo (GWh)', arr: data.bombeo.map(v => v / 1000), fmt: 1, unit: 'GWh' },
+        ];
+        const tbl = document.getElementById('summary-table');
+        tbl.innerHTML = `<thead><tr>
+  <th>Variable</th>
+  <th>Mínimo</th><th>Máximo</th><th>Media</th><th>Total Acum.</th>
+</tr></thead><tbody>`;
+        tableData.forEach(r => {
+            const mn = min(r.arr), mx = max(r.arr), av = avg(r.arr), tot = sum(r.arr);
+            const hasTot = !r.isPrice;
+            tbl.innerHTML += `<tr>
+    <td>${r.name}</td>
+    <td class="${mn < 0 ? 'td-negative' : ''}">${fmt(mn, r.fmt)}</td>
+    <td>${fmt(mx, r.fmt)}</td>
+    <td>${fmt(av, r.fmt)}</td>
+    <td>${hasTot ? fmt(tot, r.fmt) : '—'}</td>
+  </tr>`;
+        });
+        tbl.innerHTML += '</tbody>';
+
+        // ────────────────────────────────── INSIGHTS (auto-generated from data)
+        const omieAvg = avg(data.omie);
+        const renovPct = ((sum(data.eolica) + sum(data.solarFV) + sum(data.solarTerm) + sum(data.hidUGH) + sum(data.hidNoUGH) + sum(data.otrasRen)) / totalGen * 100).toFixed(1);
+        const minOmieDayIdx = data.omie.indexOf(min(data.omie));
+        const maxEolicaDay = data.eolica.indexOf(max(data.eolica)) + 1;
+        const maxSolarDay = data.solarFV.indexOf(max(data.solarFV)) + 1;
+        const minSaldoIdx = data.saldo.indexOf(min(data.saldo));
+        const impDays = data.saldo.filter(v => v < 0).length;
+
+        const insights = [
+            {
+                icon: '📉',
+                title: `Precio OMIE medio: ${fmt(omieAvg, 2)} €/MWh`,
+                text: `El precio medio del mercado mayorista fue de ${fmt(omieAvg, 2)} €/MWh, con un mínimo de ${fmt(min(data.omie), 2)} €/MWh el día ${minOmieDay} y un máximo de ${fmt(max(data.omie), 2)} €/MWh. Los precios bajos coinciden con alta generación renovable.`,
+                tag: 'tag-blue', tagTxt: 'Mercado Mayorista'
+            },
+            {
+                icon: '💨',
+                title: `Eólica — Máx: ${fmt(max(data.eolica) / 1000, 0)} GWh (día ${maxEolicaDay})`,
+                text: `La energía eólica registró valores máximos de ${fmt(max(data.eolica) / 1000, 0)} GWh el día ${maxEolicaDay}. La generación media fue de ${fmt(avg(data.eolica) / 1000, 0)} GWh/día, con mínimos de ${fmt(min(data.eolica) / 1000, 0)} GWh.`,
+                tag: 'tag-green', tagTxt: 'Eólica'
+            },
+            {
+                icon: '☀️',
+                title: `Solar FV — Máx: ${fmt(max(data.solarFV) / 1000, 0)} GWh (día ${maxSolarDay})`,
+                text: `La solar fotovoltaica marcó su récord el día ${maxSolarDay} con ${fmt(max(data.solarFV) / 1000, 0)} GWh. La solar térmica acumuló ${fmt(sum(data.solarTerm) / 1000, 0)} GWh en el período.`,
+                tag: 'tag-yellow', tagTxt: 'Solar'
+            },
+            {
+                icon: '🌍',
+                title: `Saldo importador: ${impDays} días de ${data.saldo.length}`,
+                text: `España fue importadora neta en ${impDays} de ${data.saldo.length} días del período. El mayor déficit se registró el día ${minSaldoIdx + 1} (${fmt(data.saldo[minSaldoIdx] / 1000, 1)} GWh neto).`,
+                tag: 'tag-red', tagTxt: 'Interconexiones'
+            },
+            {
+                icon: '⚡',
+                title: `Penetración renovable: ${renovPct}%`,
+                text: `Las energías renovables (eólica, solar FV, térmica, hidráulica y otras) cubrieron el ${renovPct}% de la generación total acumulada del período, confirmando el fuerte avance de la descarbonización del sistema eléctrico español.`,
+                tag: 'tag-green', tagTxt: 'Descarbonización'
+            },
+            {
+                icon: '🔋',
+                title: `Bombeo — Consumo total: ${fmt(sum(data.bombeo.map(v => Math.abs(v))) / 1000, 0)} GWh`,
+                text: `El bombeo hidráulico consumió ${fmt(sum(data.bombeo.map(v => Math.abs(v))) / 1000, 0)} GWh aprovechando precios bajos, mientras que la turbinación generó ${fmt(sum(data.turbBom) / 1000, 0)} GWh. Las baterías registraron actividad continua de arbitraje.`,
+                tag: 'tag-blue', tagTxt: 'Almacenamiento'
+            },
+        ];
+
+        const insGrid = document.getElementById('insights-grid');
+        insights.forEach(i => {
+            insGrid.innerHTML += `
+  <div class="insight-card">
+    <div class="insight-icon">${i.icon}</div>
+    <div class="insight-title">${i.title}</div>
+    <div class="insight-text">${i.text}</div>
+    <span class="insight-tag ${i.tag}">${i.tagTxt}</span>
+  </div>`;
+        });
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"cb7f9464c8b94249b547b6dea5a8c95b","r":1}' crossorigin="anonymous"></script>
+</body>
+
+</html>
+
